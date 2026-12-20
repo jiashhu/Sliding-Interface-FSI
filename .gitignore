@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+*.vol
+*.npz
+*.npy
+*.vtk
+*.vtu
+*.log

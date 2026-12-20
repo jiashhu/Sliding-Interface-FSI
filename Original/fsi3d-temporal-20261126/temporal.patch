@@ -1,0 +1,76 @@
+--- a/tools/run_paper_propeller.py
++++ b/tools/run_paper_propeller.py
+@@ -11,14 +11,14 @@
+ 
+ class StopAtPilot(Exception):pass
+ class RunAST(NoDraw):
+- def __init__(self,phase,h,out,steps):self.phase=phase;self.h=h;self.out=out;self.steps=steps;self.corrections=0
++ def __init__(self,phase,h,out,steps,dt):self.dt=dt;self.phase=phase;self.h=h;self.out=out;self.steps=steps;self.corrections=0
+  def visit_FunctionDef(self,node):return NoDraw().visit(node)
+  def visit_Assign(self,node):
+   if len(node.targets)!=1:return self.generic_visit(node)
+   target=node.targets[0]
+   if isinstance(target,ast.Name):
+    name=target.id
+-   constants={'h':self.h,'T':.025*self.steps,'Ntset':self.steps,'pvdsave':False,'Base_Dir':str(self.out/self.phase),'datadir':str(self.out/'powered')}
++   constants={'h':self.h,'T':self.dt*self.steps,'Ntset':self.steps,'pvdsave':False,'Base_Dir':str(self.out/self.phase),'datadir':str(self.out/'powered')}
+    if name in constants:node.value=ast.Constant(constants[name]);return node
+    if name=='I_r' and isinstance(node.value,ast.BinOp) and isinstance(node.value.op,ast.Div) and isinstance(node.value.left,ast.Name) and node.value.left.id=='I_r':
+     self.corrections+=1;return None
+@@ -93,10 +93,10 @@
+   for name,fields in [('omega',['omega_x','omega_y','omega_z','angular_speed']),('energy',['fluid_energy','rigid_energy','total_energy'])]:
+    fig,ax=plt.subplots(figsize=(6,4),constrained_layout=True)
+    for key in fields:ax.plot(t,[0]+[r[key] for r in self.rows],label=key)
+-   ax.axvline(.025*self.powered_steps,color='.5',linestyle='--',linewidth=.7);ax.set_xlabel('t');ax.legend(fontsize=8);ax.grid(alpha=.2)
++   ax.axvline(self.args.dt*self.powered_steps,color='.5',linestyle='--',linewidth=.7);ax.set_xlabel('t');ax.legend(fontsize=8);ax.grid(alpha=.2)
+    tmp=self.out/(name+'.tmp.png');fig.savefig(tmp,dpi=150);tmp.replace(self.out/(name+'.png'));plt.close(fig)
+  def checkpoint(self):
+-  n=self.ns;ng=self.ng;phase_step=int(n['step']);global_step=phase_step+(self.powered_steps if self.phase=='free' else 0);tn=float(n['t_old']);tg=tn+(.025*self.powered_steps if self.phase=='free' else 0)
++  n=self.ns;ng=self.ng;phase_step=int(n['step']);global_step=phase_step+(self.powered_steps if self.phase=='free' else 0);tn=float(n['t_old']);tg=tn+(self.args.dt*self.powered_steps if self.phase=='free' else 0)
+   omega=np.array([float(n[k]) for k in ['omega_x','omega_y','omega_z']]);inertia=np.asarray(n['I_r']);fluid=float(n['fluid_eng']);rigid=float(omega@inertia@omega)
+   full=n['num'].vec.FV().NumPy().copy() if self.phase=='powered' else n['resDiri'].FV().NumPy().copy()
+   assert np.isfinite(full).all() and np.isfinite(omega).all() and np.linalg.eigvalsh(inertia).min()>0
+@@ -151,7 +151,7 @@
+   for mesh in [self.inner,self.outer,self.combined]:mesh.UnsetDeformation()
+   path=ROOT/'EX2'/('PaperEX2.py' if phase=='powered' else 'PaperEX2_stage2.py');ns={'__file__':str(path),'__name__':'__paper_run__','os':os};self.ns=ns
+   ns.update(__ng_outer=lambda:self.outer.ngmesh,__outer=lambda:self.outer,__ng_solid=lambda:self.solid.ngmesh,__solid_surface=lambda:self.solid,__solid_volume=self.solid_volume,__inner=lambda:(self.inner,self.meshinfo['sphere_vertices']),__combined=lambda:(self.combined,self.indices.tolist()),__checkpoint=self.checkpoint,__restore=self.restore,__vtk_disabled=DisabledVTK,__step_begin=lambda:setattr(self,'step_start',time.perf_counter()))
+-  transform=RunAST(phase,self.h,self.out,self.phase_steps[0 if phase=='powered' else 1]);tree=ast.fix_missing_locations(transform.visit(ast.parse(path.read_text())))
++  transform=RunAST(phase,self.h,self.out,self.phase_steps[0 if phase=='powered' else 1],self.args.dt);tree=ast.fix_missing_locations(transform.visit(ast.parse(path.read_text())))
+   assert transform.corrections==(1 if phase=='free' else 0)
+   exec(compile(tree,str(path),'exec'),ns)
+ 
+@@ -162,13 +162,18 @@
+  return lock
+ 
+ def main():
+- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--mesh',type=Path,required=True);p.add_argument('--resume',action='store_true');p.add_argument('--pilot-steps',type=int,default=3);p.add_argument('--stop-after',type=int);p.add_argument('--allow-mesh-probe',action='store_true');p.add_argument('--phase-steps',type=int,nargs=2,default=[80,80]);p.add_argument('--restart',type=int,default=240);p.add_argument('--maxiter',type=int,default=800);p.add_argument('--side',choices=['left','right'],default='right');p.add_argument('--velocity-backend',choices=['native-p1','native-p1-skew'],default='native-p1-skew');a=p.parse_args()
+- if a.phase_steps!=[80,80] and not a.allow_mesh_probe:p.error('Short handoff validation must be explicitly marked as mesh probe')
++ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--mesh',type=Path,required=True);p.add_argument('--resume',action='store_true');p.add_argument('--pilot-steps',type=int,default=3);p.add_argument('--stop-after',type=int);p.add_argument('--allow-mesh-probe',action='store_true');p.add_argument('--phase-steps',type=int,nargs=2,default=None);p.add_argument('--restart',type=int,default=240);p.add_argument('--maxiter',type=int,default=800);p.add_argument('--side',choices=['left','right'],default='right');p.add_argument('--velocity-backend',choices=['native-p1','native-p1-skew'],default='native-p1-skew');p.add_argument('--dt',type=float,default=.025);a=p.parse_args()
++ if not (0 < a.dt <= .5):p.error('dt must be positive and at most 0.5')
++ if a.phase_steps is None:
++  half=round(2/a.dt)
++  if abs(half*a.dt-2)>1e-13 or abs(round(.5/a.dt)*a.dt-.5)>1e-13:p.error('time grid must contain both forcing breakpoints and release')
++  a.phase_steps=[half,half]
++ elif not a.allow_mesh_probe:p.error('explicit phase lengths are reserved for probes')
+  cpus=physical_cpus()[:16]
+  if not cpus:raise RuntimeError('No available physical CPU')
+  pin(cpus);np.random.seed(812)
+  os.environ.update(FSI_LINEAR_SOLVER='upper-amg',FSI_UPPER_VELOCITY_BACKEND=a.velocity_backend,FSI_P1_MATRIX_BACKEND='csr',FSI_UPPER_SIDE=a.side,FSI_UPPER_VELOCITY_CYCLES='1',FSI_NUM_THREADS='16',FSI_NATIVE_THREADS='16',FSI_SOLVER_RTOL='1e-10',FSI_UPPER_MAX_ITERATIONS=str(a.maxiter),FSI_UPPER_RESTART=str(a.restart),FSI_UPPER_MAX_SECONDS='600',FSI_UPPER_FALLBACK='0',FSI_SOLVER_VERBOSE='1')
+- params=dict(mesh=str(a.mesh.resolve()),mesh_sha256=hashlib.sha256((a.mesh/'combined.vol').read_bytes()).hexdigest(),physical_cpus=cpus,threads=16,dt=.025,phase_steps=a.phase_steps,mu=.01,rho_f=1,rho_s=10000,penalty=0,pilot_steps=a.pilot_steps,restart=a.restart,maxiter=a.maxiter,side=a.side,solver='upper-amg',velocity_backend=a.velocity_backend,fallback=False)
++ params=dict(mesh=str(a.mesh.resolve()),mesh_sha256=hashlib.sha256((a.mesh/'combined.vol').read_bytes()).hexdigest(),physical_cpus=cpus,threads=16,dt=a.dt,phase_steps=a.phase_steps,mu=.01,rho_f=1,rho_s=10000,penalty=0,pilot_steps=a.pilot_steps,restart=a.restart,maxiter=a.maxiter,side=a.side,solver='upper-amg',velocity_backend=a.velocity_backend,fallback=False)
+  if a.resume:
+   out=a.output.resolve();writer_lock=claim_writer(out);meta=json.loads((out/'metadata.json').read_text());assert meta['parameters']==params
+   assert json.loads((out/'runtime_configuration.json').read_text())['launcher_sha256']==hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'Resume launcher identity mismatch'
+@@ -224,10 +229,10 @@
+    return result
+   performance.LinearSolverContext.solve=solve
+   campaign.run_phase('powered');campaign.run_phase('free')
+-  assert len(campaign.rows)==sum(a.phase_steps) and abs(campaign.rows[-1]['time']-.025*sum(a.phase_steps))<1e-12
++  assert len(campaign.rows)==sum(a.phase_steps) and abs(campaign.rows[-1]['time']-a.dt*sum(a.phase_steps))<1e-12
+   for row in campaign.rows:
+    assert (out/row['phase']/('field_%03d.npz'%row['phase_step'])).is_file()
+-  publish(out,'status.json',dict(status='complete',steps=sum(a.phase_steps),final_time=.025*sum(a.phase_steps),outputs=['metadata.json','runtime_configuration.json','history.json','history.csv','pilot.json','flow.pvd','omega.png','energy.png','powered/field_%03d.npz'%a.phase_steps[0],'free/field_%03d.npz'%a.phase_steps[1]]))
++  publish(out,'status.json',dict(status='complete',steps=sum(a.phase_steps),final_time=a.dt*sum(a.phase_steps),outputs=['metadata.json','runtime_configuration.json','history.json','history.csv','pilot.json','flow.pvd','omega.png','energy.png','powered/field_%03d.npz'%a.phase_steps[0],'free/field_%03d.npz'%a.phase_steps[1]]))
+  except StopAtPilot:publish(out,'status.json',dict(status='pilot_stopped',steps=len(campaign.rows),resume_allowed=True))
+  except Exception as e:
+   committed = len(campaign.rows) if 'campaign' in locals() else 0

@@ -1,0 +1,43 @@
+{
+  "command": "tools/run_paper_propeller.py --mesh /home/jiashhu/FSI3D-native-p1-20261121/runs/paper_propeller_160_20261122/mesh_h007_supported_01 --output /data/home/jiashhu/FSI3D-paper-propeller-20261122/runs/mg_160_pressure1_20261125_01",
+  "revision": "e93ea7ab13d0d6b6073c2f4685ed9609dcb8fa61",
+  "parameters": {
+    "mesh": "/home/jiashhu/FSI3D-native-p1-20261121/runs/paper_propeller_160_20261122/mesh_h007_supported_01",
+    "mesh_sha256": "da0db4500dbe012e2afed09219147a9773532258d32fdd6501731aecc2315830",
+    "physical_cpus": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30
+    ],
+    "threads": 16,
+    "dt": 0.025,
+    "phase_steps": [
+      80,
+      80
+    ],
+    "mu": 0.01,
+    "rho_f": 1,
+    "rho_s": 10000,
+    "penalty": 0,
+    "pilot_steps": 3,
+    "restart": 240,
+    "maxiter": 800,
+    "side": "right",
+    "solver": "upper-amg",
+    "velocity_backend": "native-p1-skew",
+    "fallback": false
+  }
+}

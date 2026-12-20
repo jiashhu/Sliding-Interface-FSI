@@ -1,0 +1,46 @@
+example	plot	host	selector	entry_or_arguments	tau	T
+1a	space	ws6	EX1_INTERFACE=sphere	run.py --directory results --level 1 --steps 1000	1.25/1000	1.25
+1a	time	ws6	EX1_INTERFACE=sphere	run.py --directory results --level 2 --steps 125	1.25/125	1.25
+1a	time	ws6	EX1_INTERFACE=sphere	run.py --directory results --level 2 --steps 250	1.25/250	1.25
+1a	time	ws6	EX1_INTERFACE=sphere	run.py --directory results --level 2 --steps 500	1.25/500	1.25
+1a	space+time	ws6	EX1_INTERFACE=sphere	run.py --directory results --level 2 --steps 1000	1.25/1000	1.25
+1a	time	ws6	EX1_INTERFACE=sphere	run.py --directory results --level 2 --steps 2000	1.25/2000	1.25
+1a	space	ws7	EX1_INTERFACE=sphere	run.py --directory results --level 3 --steps 1000	1.25/1000	1.25
+1a	space	ws7	EX1_INTERFACE=sphere	run.py --directory results --level 4 --steps 1000	1.25/1000	1.25
+1a	space	ws6	EX1_INTERFACE=cylinder	run.py --directory results --level 1 --steps 1000	1.25/1000	1.25
+1a	time	ws6	EX1_INTERFACE=cylinder	run.py --directory results --level 2 --steps 125	1.25/125	1.25
+1a	time	ws6	EX1_INTERFACE=cylinder	run.py --directory results --level 2 --steps 250	1.25/250	1.25
+1a	time	ws6	EX1_INTERFACE=cylinder	run.py --directory results --level 2 --steps 500	1.25/500	1.25
+1a	space+time	ws6	EX1_INTERFACE=cylinder	run.py --directory results --level 2 --steps 1000	1.25/1000	1.25
+1a	time	ws6	EX1_INTERFACE=cylinder	run.py --directory results --level 2 --steps 2000	1.25/2000	1.25
+1a	space	ws7	EX1_INTERFACE=cylinder	run.py --directory results --level 3 --steps 1000	1.25/1000	1.25
+1a	space	ws8	EX1_INTERFACE=cylinder	run.py --directory results --level 4 --steps 1000	1.25/1000	1.25
+1a	space	ws6	EX1_INTERFACE=embedded	run.py --directory results --level 1 --steps 1000	1.25/1000	1.25
+1a	time	ws6	EX1_INTERFACE=embedded	run.py --directory results --level 2 --steps 125	1.25/125	1.25
+1a	time	ws6	EX1_INTERFACE=embedded	run.py --directory results --level 2 --steps 250	1.25/250	1.25
+1a	time	ws6	EX1_INTERFACE=embedded	run.py --directory results --level 2 --steps 500	1.25/500	1.25
+1a	space+time	ws6	EX1_INTERFACE=embedded	run.py --directory results --level 2 --steps 1000	1.25/1000	1.25
+1a	time	ws6	EX1_INTERFACE=embedded	run.py --directory results --level 2 --steps 2000	1.25/2000	1.25
+1a	space	ws7	EX1_INTERFACE=embedded	run.py --directory results --level 3 --steps 1000	1.25/1000	1.25
+1a	space	ws8	EX1_INTERFACE=embedded	run.py --directory results --level 4 --steps 1000	1.25/1000	1.25
+1b	space	ws6	L1	solve.py 1 16384 --draft-affine --standard-p2 --sine-quarter	1/16384	0.25
+1b	space+time	ws8	L3	solve.py 3 16384 --draft-affine --standard-p2 --sine-quarter	1/16384	0.25
+1b	space	ws7	L5	solve.py 5 16384 --draft-affine --standard-p2 --sine-quarter	1/16384	0.25
+1b	space	ws8	L2	solve.py 2 16384 --draft-affine --standard-p2 --sine-quarter	1/16384	0.25
+1b	space	ws7	L4	solve.py 4 16384 --draft-affine --standard-p2 --sine-quarter	1/16384	0.25
+1b	time	ws8	L3	solve.py 3 2048 --draft-affine --standard-p2 --sine-quarter	1/2048	0.25
+1b	time	ws7	L3	solve.py 3 1024 --draft-affine --standard-p2 --sine-quarter	1/1024	0.25
+1b	time	ws8	L3	solve.py 3 4096 --draft-affine --standard-p2 --sine-quarter	1/4096	0.25
+1b	time	ws6	L3	solve.py 3 8192 --draft-affine --standard-p2 --sine-quarter	1/8192	0.25
+2	BE	ws7	PAPER_CASE=2	run.sh 2 BE1	0.025 then 0.02 at t=2	4
+4	BE	ws8	PAPER_CASE=4	run.sh 4 BE1	0.025	10
+3	long	ws7	EX3_CASE=S1	src/run.sh S1 new 160 | free1/run.sh S1 release 160 | free1/run.sh S1 resume 800	0.025	20
+3	long	ws8	EX3_CASE=S2	src/run.sh S2 new 160 | free1/run.sh S2 release 160 | free1/run.sh S2 resume 800	0.025	20
+3	long	ws8	EX3_CASE=S3	src/run.sh S3 new 160 | free1/run.sh S3 release 160 | free1/run.sh S3 resume 800	0.025	20
+3	long	ws7	EX3_CASE=S4	src/run.sh S4 new 160 | free1/run.sh S4 release 160 | free1/run.sh S4 resume 800	0.025	20
+3	5.12 right	ws7	fixed mesh	code/tools/run_paper_propeller.py --mesh mesh --dt .1 --output dt1	0.1	4
+3	5.12 right	ws7	fixed mesh	code/tools/run_paper_propeller.py --mesh mesh --dt .05 --output dt05	0.05	4
+3	5.12 right	ws3	fixed mesh	tools/run_paper_propeller.py --mesh /home/jiashhu/FSI3D-native-p1-20261121/runs/paper_propeller_160_20261122/mesh_h007_supported_01 --output /data/home/jiashhu/FSI3D-paper-propeller-20261122/runs/mg_160_pressure1_20261125_01	0.025	4
+3	5.12 right	ws3	fixed mesh	code/tools/run_paper_propeller.py --mesh mesh --dt .0125 --output dt0125	0.0125	4
+3	5.12 right	ws7	fixed mesh	code/tools/run_paper_propeller.py --mesh mesh --dt .00625 --output dt00625	0.00625	4
+3	5.12 right	ws7	fixed mesh	code/tools/run_paper_propeller.py --mesh mesh --dt .003125 --output dt003125	0.003125	4

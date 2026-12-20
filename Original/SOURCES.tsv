@@ -1,0 +1,188 @@
+file	origin
+FSI3D-paper-propeller-20261122/submission_parameters.json	ws3 selected metadata fields
+FSI3D-paper-propeller-20261122/tools/run_paper_propeller.py	ws3 job SHA256, reverse temporal.patch
+ellipsoid-global-p2-1211/be_time_four.py	local
+ellipsoid-global-p2-1211/build.py	ws8 snapshot
+ellipsoid-global-p2-1211/mesh.sha256	mesh digests only
+ellipsoid-global-p2-1211/mesh_audit.py	ws8 snapshot
+ellipsoid-global-p2-1211/mothers.json	local
+ellipsoid-global-p2-1211/package/build_native.py	ws7 snapshot
+ellipsoid-global-p2-1211/package/native/interface_kernel.cpp	ws7 snapshot
+ellipsoid-global-p2-1211/package/native/interface_patch.hpp	ws7 snapshot
+ellipsoid-global-p2-1211/package/native/interface_sparse.cpp	ws7 snapshot
+ellipsoid-global-p2-1211/package/native/overlay_kernel.cpp	ws7 snapshot
+ellipsoid-global-p2-1211/package/native/thread_capacity.hpp	ws7 snapshot
+ellipsoid-global-p2-1211/package/native_interface.py	ws7 snapshot
+ellipsoid-global-p2-1211/package/native_interface_legacy.py	ws7 snapshot
+ellipsoid-global-p2-1211/package/native_p1_velocity.py	ws7 snapshot
+ellipsoid-global-p2-1211/package/volume_blocks.py	ws7 snapshot
+ellipsoid-global-p2-1211/results_standard_p2_sine/L1_N16384/launch.sh	ws6 script
+ellipsoid-global-p2-1211/results_standard_p2_sine/L2_N16384/launch.sh	ws8 script
+ellipsoid-global-p2-1211/results_standard_p2_sine/L3_N1024/launch.sh	ws7 script
+ellipsoid-global-p2-1211/results_standard_p2_sine/L3_N16384/launch.sh	ws8 script
+ellipsoid-global-p2-1211/results_standard_p2_sine/L3_N2048/launch.sh	ws8 script
+ellipsoid-global-p2-1211/results_standard_p2_sine/L4_N16384/launch.sh	ws7 script
+ellipsoid-global-p2-1211/results_standard_p2_sine/L5_N16384/launch.sh	ws7 script
+ellipsoid-global-p2-1211/run_followup.sh	ws6 script
+ellipsoid-global-p2-1211/run_sine8192_S3.sh	ws6 script
+ellipsoid-global-p2-1211/solve.py	ws7 snapshot
+ellipsoid-global-p2-1211/standard_p2/geometry.py	ws8 snapshot
+ellipsoid-global-p2-1211/submission_parameters.json	selected submission fields
+ellipsoid-global-p2-1211/trace_mesh.py	ws7 snapshot
+ex1-cylinder-scale-20261201/code/package/GenerateBasis.py	ws7 snapshot
+ex1-cylinder-scale-20261201/code/package/GenerateResult.py	ws7 snapshot
+ex1-cylinder-scale-20261201/code/package/Up_Assemble_fastnew_withpc.py	ws7 snapshot
+ex1-cylinder-scale-20261201/code/package/block_solver.py	ws7 snapshot
+ex1-cylinder-scale-20261201/code/package/build_native_p1.py	ws7 snapshot
+ex1-cylinder-scale-20261201/code/package/build_ngmerge.py	ws7 snapshot
+ex1-cylinder-scale-20261201/code/package/cylindrical_interface.py	ws7 snapshot
+ex1-cylinder-scale-20261201/code/package/cylindrical_overlay.py	ws7 snapshot
+ex1-cylinder-scale-20261201/code/package/native/ngmerge.cpp	ws7 snapshot
+ex1-cylinder-scale-20261201/code/package/native/p1_auxiliary.cpp	ws7 snapshot
+ex1-cylinder-scale-20261201/code/package/native_overlay.py	ws7 snapshot
+ex1-cylinder-scale-20261201/code/package/performance.py	ws7 snapshot
+ex1-cylinder-scale-20261201/code/package/solver_threads.py	ws7 snapshot
+ex1-cylinder-scale-20261201/code/package/spherical_interface_assembly.py	ws7 snapshot
+ex1-cylinder-scale-20261201/code/package/spherical_overlay.py	ws7 snapshot
+ex1-cylinder-scale-20261201/code/package/upper_amg_solver.py	ws7 snapshot
+ex1-embedded-225-20261208/code/package/GenerateBasis.py	ws8 fallback
+ex1-embedded-225-20261208/code/package/GenerateResult.py	ws8 fallback
+ex1-embedded-225-20261208/code/package/Up_Assemble_fastnew_withpc.py	ws8 fallback
+ex1-embedded-225-20261208/code/package/block_solver.py	ws8 fallback
+ex1-embedded-225-20261208/code/package/build_native_p1.py	ws8 fallback
+ex1-embedded-225-20261208/code/package/build_ngmerge.py	ws8 fallback
+ex1-embedded-225-20261208/code/package/cylindrical_interface.py	ws8 fallback
+ex1-embedded-225-20261208/code/package/cylindrical_overlay.py	ws8 fallback
+ex1-embedded-225-20261208/code/package/native/cylinder_cap.cpp	ws8 fallback
+ex1-embedded-225-20261208/code/package/native/cylinder_side.cpp	ws8 fallback
+ex1-embedded-225-20261208/code/package/native/ngmerge.cpp	ws8 fallback
+ex1-embedded-225-20261208/code/package/native/overlay_result.hpp	ws8 fallback
+ex1-embedded-225-20261208/code/package/native/p1_auxiliary.cpp	ws8 fallback
+ex1-embedded-225-20261208/code/package/native_overlay.py	ws8 fallback
+ex1-embedded-225-20261208/code/package/performance.py	ws8 fallback
+ex1-embedded-225-20261208/code/package/pressure_support_mesh.py	ws8 fallback
+ex1-embedded-225-20261208/code/package/solver_threads.py	ws8 fallback
+ex1-embedded-225-20261208/code/package/spherical_interface_assembly.py	ws8 fallback
+ex1-embedded-225-20261208/code/package/spherical_overlay.py	ws8 fallback
+ex1-embedded-225-20261208/code/package/upper_amg_solver.py	ws8 fallback
+ex1-three-p2-1214/config.py	ws7 snapshot
+ex1-three-p2-1214/cylinder/hash.txt	mesh digests only
+ex1-three-p2-1214/driver.sha256	local production script/index
+ex1-three-p2-1214/embedded/hash.txt	mesh digests only
+ex1-three-p2-1214/env.sh	local production script/index
+ex1-three-p2-1214/geometry.py	ws7 snapshot
+ex1-three-p2-1214/job.sh	local production script/index
+ex1-three-p2-1214/make_mesh.sh	local production script/index
+ex1-three-p2-1214/mesh.py	ws7 snapshot
+ex1-three-p2-1214/mesh.sha256	local production script/index
+ex1-three-p2-1214/package/GenerateBasis.py	ws7 snapshot
+ex1-three-p2-1214/package/GenerateResult.py	ws7 snapshot
+ex1-three-p2-1214/package/Up_Assemble_fastnew_withpc.py	ws7 snapshot
+ex1-three-p2-1214/package/block_solver.py	ws7 snapshot
+ex1-three-p2-1214/package/build_native.py	ws7 snapshot
+ex1-three-p2-1214/package/build_native_p1.py	ws7 snapshot
+ex1-three-p2-1214/package/build_ngmerge.py	ws7 snapshot
+ex1-three-p2-1214/package/cylindrical_interface.py	ws7 snapshot
+ex1-three-p2-1214/package/cylindrical_overlay.py	ws7 snapshot
+ex1-three-p2-1214/package/inflow_krylov.py	ws7 snapshot
+ex1-three-p2-1214/package/native/cylinder_cap.cpp	ws7 snapshot
+ex1-three-p2-1214/package/native/cylinder_side.cpp	ws7 snapshot
+ex1-three-p2-1214/package/native/interface_kernel.cpp	ws7 snapshot
+ex1-three-p2-1214/package/native/interface_patch.hpp	ws7 snapshot
+ex1-three-p2-1214/package/native/interface_sparse.cpp	ws7 snapshot
+ex1-three-p2-1214/package/native/ngmerge.cpp	ws7 snapshot
+ex1-three-p2-1214/package/native/overlay_kernel.cpp	ws7 snapshot
+ex1-three-p2-1214/package/native/overlay_result.hpp	ws7 snapshot
+ex1-three-p2-1214/package/native/p1_auxiliary.cpp	ws7 snapshot
+ex1-three-p2-1214/package/native/thread_capacity.hpp	ws7 snapshot
+ex1-three-p2-1214/package/native_interface.py	ws7 snapshot
+ex1-three-p2-1214/package/native_interface_legacy.py	ws7 snapshot
+ex1-three-p2-1214/package/native_overlay.py	ws7 snapshot
+ex1-three-p2-1214/package/native_p1_velocity.py	ws7 snapshot
+ex1-three-p2-1214/package/performance.py	ws7 snapshot
+ex1-three-p2-1214/package/pressure_support_mesh.py	ws7 snapshot
+ex1-three-p2-1214/package/solver_threads.py	ws7 snapshot
+ex1-three-p2-1214/package/spherical_interface_assembly.py	ws7 snapshot
+ex1-three-p2-1214/package/spherical_overlay.py	ws7 snapshot
+ex1-three-p2-1214/package/upper_amg_solver.py	ws7 snapshot
+ex1-three-p2-1214/package/volume_blocks.py	ws7 snapshot
+ex1-three-p2-1214/pairs.py	ws7 snapshot
+ex1-three-p2-1214/patch.sh	local production script/index
+ex1-three-p2-1214/rigid_test.py	ws7 snapshot
+ex1-three-p2-1214/run.py	ws7 snapshot
+ex1-three-p2-1214/sphere/hash.txt	mesh digests only
+ex1-three-p2-1214/surface.py	ws7 snapshot
+fsi-cyl-be-1217/src/PaperEX1.py	ws7 snapshot
+fsi-cyl-be-1217/src/PaperEX3.py	ws7 snapshot
+fsi-cyl-be-1217/src/adapt.py	ws7 snapshot
+fsi-cyl-be-1217/src/check.sh	ws7 scripts
+fsi-cyl-be-1217/src/config.py	ws7 snapshot
+fsi-cyl-be-1217/src/env.sh	ws7 scripts
+fsi-cyl-be-1217/src/geometry.py	ws7 snapshot
+fsi-cyl-be-1217/src/make_mesh.py	ws7 snapshot
+fsi-cyl-be-1217/src/mesh.sh	ws7 scripts
+fsi-cyl-be-1217/src/model.py	ws7 snapshot
+fsi-cyl-be-1217/src/run.sh	ws7 scripts
+fsi-cyl-be-1217/src/solve.py	ws7 snapshot
+fsi-cyl-be-1217/src/surface.py	ws7 snapshot
+fsi-cyl-be-1217/src/upper_amg_solver.py	ws7 snapshot
+fsi-ex3-be-1217/free1/config.py	ws7 snapshot
+fsi-ex3-be-1217/free1/env.sh	ws7 scripts
+fsi-ex3-be-1217/free1/geometry.py	ws7 snapshot
+fsi-ex3-be-1217/free1/mesh.py	ws7 snapshot
+fsi-ex3-be-1217/free1/mesh.sh	ws7 scripts
+fsi-ex3-be-1217/free1/run.sh	ws7 scripts
+fsi-ex3-be-1217/free1/solve.py	ws7 snapshot
+fsi-ex3-be-1217/free1/surface.py	ws7 snapshot
+fsi-ex3-be-1217/src/config.py	ws7 snapshot
+fsi-ex3-be-1217/src/env.sh	ws7 scripts
+fsi-ex3-be-1217/src/geometry.py	ws7 snapshot
+fsi-ex3-be-1217/src/mesh.py	ws7 snapshot
+fsi-ex3-be-1217/src/mesh.sh	ws7 scripts
+fsi-ex3-be-1217/src/run.sh	ws7 scripts
+fsi-ex3-be-1217/src/solve.py	ws7 snapshot
+fsi-ex3-be-1217/src/surface.py	ws7 snapshot
+fsi3d-temporal-20261126/code/EX2/PaperEX2.py	ws7 snapshot
+fsi3d-temporal-20261126/code/EX2/PaperEX2_stage2.py	ws7 snapshot
+fsi3d-temporal-20261126/code/package/GenerateBasis.py	ws7 snapshot
+fsi3d-temporal-20261126/code/package/GenerateResult.py	ws7 snapshot
+fsi3d-temporal-20261126/code/package/Up_Assemble_fastnew_withpc.py	ws7 snapshot
+fsi3d-temporal-20261126/code/package/block_solver.py	ws7 snapshot
+fsi3d-temporal-20261126/code/package/build_native.py	ws7 snapshot
+fsi3d-temporal-20261126/code/package/build_native_p1.py	ws7 snapshot
+fsi3d-temporal-20261126/code/package/build_ngmerge.py	ws7 snapshot
+fsi3d-temporal-20261126/code/package/native/interface_kernel.cpp	ws7 snapshot
+fsi3d-temporal-20261126/code/package/native/interface_patch.hpp	ws7 snapshot
+fsi3d-temporal-20261126/code/package/native/interface_sparse.cpp	ws7 snapshot
+fsi3d-temporal-20261126/code/package/native/ngmerge.cpp	ws7 snapshot
+fsi3d-temporal-20261126/code/package/native/overlay_kernel.cpp	ws7 snapshot
+fsi3d-temporal-20261126/code/package/native/p1_auxiliary.cpp	ws7 snapshot
+fsi3d-temporal-20261126/code/package/native_interface.py	ws7 snapshot
+fsi3d-temporal-20261126/code/package/native_interface_legacy.py	ws7 snapshot
+fsi3d-temporal-20261126/code/package/native_overlay.py	ws7 snapshot
+fsi3d-temporal-20261126/code/package/native_p1_velocity.py	ws7 snapshot
+fsi3d-temporal-20261126/code/package/performance.py	ws7 snapshot
+fsi3d-temporal-20261126/code/package/solver_threads.py	ws7 snapshot
+fsi3d-temporal-20261126/code/package/spherical_interface_assembly.py	ws7 snapshot
+fsi3d-temporal-20261126/code/package/spherical_overlay.py	ws7 snapshot
+fsi3d-temporal-20261126/code/package/upper_amg_solver.py	ws7 snapshot
+fsi3d-temporal-20261126/code/package/volume_blocks.py	ws7 snapshot
+fsi3d-temporal-20261126/code/tests/benchmark_assembly_scaling.py	ws7 snapshot
+fsi3d-temporal-20261126/code/tests/benchmark_overlay_pipeline.py	ws7 snapshot
+fsi3d-temporal-20261126/code/tests/overlay_fixtures.py	ws7 snapshot
+fsi3d-temporal-20261126/code/tests/validate_spherical_driver.py	ws7 snapshot
+fsi3d-temporal-20261126/code/tools/paper_propeller.py	ws7 snapshot
+fsi3d-temporal-20261126/code/tools/run_paper_propeller.py	ws7 snapshot
+fsi3d-temporal-20261126/compare_time.py	local
+fsi3d-temporal-20261126/refine003125/finish_t4.py	local
+fsi3d-temporal-20261126/refine003125/run.sh	local
+fsi3d-temporal-20261126/rotation.py	local
+fsi3d-temporal-20261126/temporal.patch	local
+fsi3d-temporal-20261126/torque_1218/compare.py	local
+fsi3d-temporal-20261126/torque_1218/extract.py	local
+fsi-cyl-be-1217/src/RO1.msh	original Gmsh input EX1/RO1.msh
+fsi-ex3-be-1217/src/RO2.msh	original Gmsh input EX2/RO2.msh
+fsi-ex3-be-1217/free1/RO2.msh	original Gmsh input EX2/RO2.msh
+fsi3d-temporal-20261126/code/inputs/paper_ex2/RO2.msh	original Gmsh input EX2/RO2.msh
+FSI3D-paper-propeller-20261122/inputs/paper_ex2/RO2.msh	original Gmsh input EX2/RO2.msh
+fsi-cyl-be-1217/src/ship2.msh	original Gmsh input EX3/ship2.msh
