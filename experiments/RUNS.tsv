@@ -1,0 +1,46 @@
+example	study	original_host	command_from_root	tau	T
+1a	space	ws6	bash experiments/example_1a/run.sh sphere solve 1 1000	1.25/1000	1.25
+1a	time	ws6	bash experiments/example_1a/run.sh sphere solve 2 125	1.25/125	1.25
+1a	time	ws6	bash experiments/example_1a/run.sh sphere solve 2 250	1.25/250	1.25
+1a	time	ws6	bash experiments/example_1a/run.sh sphere solve 2 500	1.25/500	1.25
+1a	space+time	ws6	bash experiments/example_1a/run.sh sphere solve 2 1000	1.25/1000	1.25
+1a	time	ws6	bash experiments/example_1a/run.sh sphere solve 2 2000	1.25/2000	1.25
+1a	space	ws7	bash experiments/example_1a/run.sh sphere solve 3 1000	1.25/1000	1.25
+1a	space	ws7	bash experiments/example_1a/run.sh sphere solve 4 1000	1.25/1000	1.25
+1a	space	ws6	bash experiments/example_1a/run.sh cylinder solve 1 1000	1.25/1000	1.25
+1a	time	ws6	bash experiments/example_1a/run.sh cylinder solve 2 125	1.25/125	1.25
+1a	time	ws6	bash experiments/example_1a/run.sh cylinder solve 2 250	1.25/250	1.25
+1a	time	ws6	bash experiments/example_1a/run.sh cylinder solve 2 500	1.25/500	1.25
+1a	space+time	ws6	bash experiments/example_1a/run.sh cylinder solve 2 1000	1.25/1000	1.25
+1a	time	ws6	bash experiments/example_1a/run.sh cylinder solve 2 2000	1.25/2000	1.25
+1a	space	ws7	bash experiments/example_1a/run.sh cylinder solve 3 1000	1.25/1000	1.25
+1a	space	ws8	bash experiments/example_1a/run.sh cylinder solve 4 1000	1.25/1000	1.25
+1a	space	ws6	bash experiments/example_1a/run.sh embedded solve 1 1000	1.25/1000	1.25
+1a	time	ws6	bash experiments/example_1a/run.sh embedded solve 2 125	1.25/125	1.25
+1a	time	ws6	bash experiments/example_1a/run.sh embedded solve 2 250	1.25/250	1.25
+1a	time	ws6	bash experiments/example_1a/run.sh embedded solve 2 500	1.25/500	1.25
+1a	space+time	ws6	bash experiments/example_1a/run.sh embedded solve 2 1000	1.25/1000	1.25
+1a	time	ws6	bash experiments/example_1a/run.sh embedded solve 2 2000	1.25/2000	1.25
+1a	space	ws7	bash experiments/example_1a/run.sh embedded solve 3 1000	1.25/1000	1.25
+1a	space	ws8	bash experiments/example_1a/run.sh embedded solve 4 1000	1.25/1000	1.25
+1b	space	ws6	bash experiments/example_1b/run.sh solve 1 16384	1/16384	0.25
+1b	space+time	ws8	bash experiments/example_1b/run.sh solve 3 16384	1/16384	0.25
+1b	space	ws7	bash experiments/example_1b/run.sh solve 5 16384	1/16384	0.25
+1b	space	ws8	bash experiments/example_1b/run.sh solve 2 16384	1/16384	0.25
+1b	space	ws7	bash experiments/example_1b/run.sh solve 4 16384	1/16384	0.25
+1b	time	ws8	bash experiments/example_1b/run.sh solve 3 2048	1/2048	0.25
+1b	time	ws7	bash experiments/example_1b/run.sh solve 3 1024	1/1024	0.25
+1b	time	ws8	bash experiments/example_1b/run.sh solve 3 4096	1/4096	0.25
+1b	time	ws6	bash experiments/example_1b/run.sh solve 3 8192	1/8192	0.25
+2	BE	ws7	bash experiments/example_2/run.sh solve	0.025 then 0.02 at t=2	4
+4	BE	ws8	bash experiments/example_4/run.sh solve	0.025	10
+3	long	ws7	bash experiments/example_3/run.sh S1 solve	0.025	20
+3	long	ws8	bash experiments/example_3/run.sh S2 solve	0.025	20
+3	long	ws8	bash experiments/example_3/run.sh S3 solve	0.025	20
+3	long	ws7	bash experiments/example_3/run.sh S4 solve	0.025	20
+3	5.12 right	ws7	bash experiments/example_3/temporal/run.sh solve 0.1	0.1	4
+3	5.12 right	ws7	bash experiments/example_3/temporal/run.sh solve 0.05	0.05	4
+3	5.12 right	ws3	bash experiments/example_3/temporal/run.sh solve 0.025	0.025	4
+3	5.12 right	ws3	bash experiments/example_3/temporal/run.sh solve 0.0125	0.0125	4
+3	5.12 right	ws7	bash experiments/example_3/temporal/run.sh solve 0.00625	0.00625	4
+3	5.12 right	ws7	bash experiments/example_3/temporal/run.sh solve 0.003125	0.003125	4

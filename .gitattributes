@@ -1,1 +1,2 @@
-Original/** -text
+*.msh -text
+*.sh text eol=lf

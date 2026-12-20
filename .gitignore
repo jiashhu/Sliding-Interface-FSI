@@ -9,3 +9,6 @@ __pycache__/
 *.vtk
 *.vtu
 *.log
+
+build/
+*.pvd
